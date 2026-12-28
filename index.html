@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10243d">
+  <title>Wash Now · Staff Scheduler</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">W</span><div><strong>WASH NOW</strong><small>STAFF SCHEDULER</small></div></div><button id="signout" class="quiet hidden" type="button">Sign out</button></header>
+    <section id="setup-panel" class="card setup hidden"><p class="eyebrow">ONE-TIME CONNECTION</p><h1>Connect the shared schedule</h1><p>Enter your Supabase project URL and public anon key. Never enter a service-role key.</p><form id="setup-form" class="stack"><label>Project URL<input name="url" type="url" placeholder="https://your-project.supabase.co" required></label><label>Public anon key<input name="key" autocomplete="off" required></label><button class="primary" type="submit">Connect</button></form><p class="hint">Keep the security policies from <code>supabase/schema.sql</code> enabled.</p></section>
+    <section id="login-panel" class="card login hidden"><p class="eyebrow">PRIVATE TEAM ACCESS</p><h1>Sign in to the schedule</h1><form id="login-form" class="stack"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></form><p class="hint">Create one account for each staff member in Supabase Authentication.</p></section>
+    <section id="scheduler" class="hidden">
+      <div class="page-heading"><div><p class="eyebrow">DAILY OPERATIONS</p><h1>Wash schedule</h1></div></div>
+      <div class="date-card card"><button id="date-prev" class="secondary" type="button" aria-label="Previous day">‹</button><label>Choose date<input id="selected-date" type="date"></label><button id="date-next" class="secondary" type="button" aria-label="Next day">›</button><button id="date-today" class="quiet" type="button">Today</button></div>
+      <div class="legend"><span class="legend-free"></span> Available <span class="legend-booked"></span> Booked</div>
+      <div id="slot-grid" class="slot-grid" aria-label="Hourly wash slots"></div>
+      <p id="empty-hint" class="hint">Tap a red slot to add a booking. A two-hour booking occupies the selected slot and the next one.</p>
+    </section>
+    <div id="notice" class="notice hidden" role="status"></div>
+  </main>
+  <dialog id="booking-dialog" class="dialog"><form id="booking-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">NEW BOOKING</p><h2 id="form-title">Add booking</h2></div><button class="icon-button" type="button" id="booking-close" aria-label="Close">×</button></div><p id="form-slot" class="form-slot"></p><input type="hidden" name="booking_date"><input type="hidden" name="start_time"><div class="stack"><label>Customer name<input name="customer_name" required></label><label>Wash type<select name="wash_type" required><option value="">Select wash type</option><option>Complete Car Care</option><option>Exterior Wash</option><option>Exterior Wash Bike</option><option>Exterior Wash Battery</option><option>Under Body Wash</option></select></label><label>Booking length<select name="duration_hours"><option value="1">1 hour</option><option value="2">2 hours</option></select></label></div><div class="dialog-actions"><button class="secondary" type="button" id="booking-cancel">Cancel</button><button class="primary" type="submit">Book slot</button></div></form></dialog>
+  <dialog id="detail-dialog" class="dialog detail-dialog"><div class="dialog-head"><div><p class="eyebrow">SLOT BOOKINGS</p><h2 id="detail-time"></h2></div><button id="close-detail" class="icon-button" type="button" aria-label="Close">×</button></div><div id="detail-bookings" class="detail-bookings"></div><div class="dialog-actions"><button id="add-overlap-booking" class="secondary" type="button">＋ Add booking in this hour</button></div></dialog>
+  <script type="module" src="app.js"></script>
+</body></html>
