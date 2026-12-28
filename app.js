@@ -7,6 +7,8 @@ const scheduler = $('#scheduler');
 const notice = $('#notice');
 const CURRENT_VEHICLE = 'washnow-vehicle-1';
 let supabase;
+const DEFAULT_URL = 'https://cbworxcnxojlaqdvdols.supabase.co';
+const DEFAULT_KEY = 'sb_publishable_T2BR_zjc6q2hOTW0CENiUQ_tlzoCWdm';
 let noticeTimer;
 let activeSlotHour = 8;
 
@@ -23,8 +25,8 @@ function dateValue(date = new Date()) {
 }
 function showLogin() { setupPanel.classList.add('hidden'); scheduler.classList.add('hidden'); loginPanel.classList.remove('hidden'); $('#signout').classList.add('hidden'); }
 async function init() {
-  const url = localStorage.getItem('washnow_supabase_url');
-  const key = localStorage.getItem('washnow_supabase_anon_key');
+  const url = localStorage.getItem('washnow_supabase_url') || DEFAULT_URL;
+  const key = localStorage.getItem('washnow_supabase_anon_key') || DEFAULT_KEY;
   if (!url || !key) { setupPanel.classList.remove('hidden'); return; }
   supabase = createClient(url, key);
   const { data: { session } } = await supabase.auth.getSession();
